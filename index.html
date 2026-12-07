@@ -260,6 +260,30 @@ footer { padding: 0 1rem 2rem; text-align: center; }
 .metric-working { color: #1c7133; font-weight: 700; }
 .metric-not-working { color: #b7302b; font-weight: 700; }
 .nmv-completion { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.channel-panel { margin: 1.1rem 0 1.45rem; padding: clamp(.85rem, 3vw, 1.35rem); background: #f8fbfa; border: 1px solid var(--rule); border-radius: 1rem; }
+.channel-panel figcaption { font-weight: 750; font-size: clamp(1.02rem, 2.4vw, 1.24rem); line-height: 1.3; margin-bottom: .85rem; }
+.channel-kpis { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .7rem; margin: 0; }
+.channel-kpi { padding: .7rem .8rem; border: 1px solid #dae8e2; border-radius: .65rem; background: #fff; min-width: 0; }
+.channel-kpi dt { color: #495c53; font-size: .8rem; line-height: 1.3; }
+.channel-kpi dd { margin: .25rem 0 0; font-weight: 750; font-size: clamp(1.25rem,3.1vw,1.85rem); line-height: 1.18; font-variant-numeric: tabular-nums; color: var(--accent); }
+.channel-kpi .channel-kpi-note { margin: .36rem 0 0; font-size: .79rem; line-height: 1.35; font-weight: 450; color: #4d5d54; }
+.channel-sparkline { margin-top: .9rem; padding: .7rem .8rem; background: #fff; border: 1px solid #dae8e2; border-radius: .65rem; }
+.channel-sparkline p,.channel-spark-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem .8rem; margin: 0; font-size: .8rem; color: #4d5d54; }
+.channel-sparkline svg { display: block; width: 100%; max-height: 8rem; margin: .2rem auto; }
+.channel-sparkline text { fill: #4d5d54; font-size: 11px; }
+.channel-gridline { stroke: #cbdad3; }
+.live-spark-line { fill: none; stroke: #0b8176; stroke-width: 2.3; stroke-linejoin: round; }
+.live-spark-area { fill: #d7eee5; }
+.live-point { fill: #0b8176; stroke: white; stroke-width: 1; }
+.live-point-key { fill: #154d46; stroke: white; stroke-width: 1.2; }
+.journey-steps { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .6rem; list-style:none; margin: 0; padding: 0; }
+.journey-steps li { margin: 0; border-top: 3px solid #438b80; background: #fff; padding: .65rem; border-radius: .45rem; }
+.journey-steps span,.journey-steps small { font-size: .78rem; }
+.journey-steps strong { display:block; font-size: clamp(1rem, 2.8vw, 1.42rem); }
+.journey-steps small { display: block; color: #4d5d54; line-height: 1.3; }
+.channel-source { font-size: .84rem; color: #4d5d54; }
+@media(max-width:620px) { .channel-kpis,.journey-steps { grid-template-columns: repeat(2,minmax(0,1fr)); } .channel-kpi:last-child:nth-child(odd) { grid-column: 1/-1; } }
 </style>
   
 </head>
@@ -827,12 +851,13 @@ cách quản trị chủ yếu theo số lượng booking.</p>
 thắng và độ bền doanh thu.</p>
 <h3 id="5-live-affiliate--kênh-thử-nghiệm-chưa-phải-growth-engine"><strong>5.
 Live Affiliate – Kênh thử nghiệm, chưa phải Growth Engine</strong></h3>
-<p>GMV T1–T11</p>
-<p id="22-triệu" class="value"><strong>22 triệu</strong></p>
-<p>0,2% GMV sàn</p>
-<p>LIVE ID có đơn quyết toán T6–T11</p>
-<p id="6" class="value"><strong>6</strong></p>
-<p>Chưa có số phiên thực tế</p>
+<figure class="channel-panel live-channel-panel"><figcaption>Live Affiliate có doanh thu, quy mô còn nhỏ</figcaption><dl class="channel-kpis"><div class="channel-kpi"><dt>GMV T1–T11</dt><dd id="22-triệu">22 triệu</dd><dd class="channel-kpi-note">0,2% GMV sàn</dd></div><div class="channel-kpi"><dt>GMV T11 so với T10</dt><dd><span class="metric-working">+87,3%</span></dd><dd class="channel-kpi-note">Tăng 1,95 triệu trên nền nhỏ</dd></div><div class="channel-kpi"><dt>LIVE ID có đơn quyết toán</dt><dd id="6">6</dd><dd class="channel-kpi-note">T6–T11 · Chưa có tổng số phiên để tính tỷ lệ tạo đơn</dd></div></dl><div class="channel-sparkline">
+<p><strong>GMV theo tháng</strong><span>Đơn vị triệu đồng</span></p>
+<svg viewBox="0 0 390 112" role="img" aria-label="GMV Live Affiliate T1–T11. Đỉnh T9 là 6,73 triệu. T11 đạt 4,18 triệu.">
+<path d="M20 83H370" class="channel-gridline" aria-hidden="true"/><path d="M20 83L20,83.00 L55,83.00 L90,32.85 L125,70.04 L160,74.70 L195,71.53 L230,83.00 L265,83.00 L300,20.00 L335,62.07 L370,43.80L370 83Z" class="live-spark-area" aria-hidden="true"/>
+<polyline points="20,83.00 55,83.00 90,32.85 125,70.04 160,74.70 195,71.53 230,83.00 265,83.00 300,20.00 335,62.07 370,43.80" class="live-spark-line"/><circle cx="20" cy="83.00" r="3" class="live-point"><title>T1 · 0,00 triệu</title></circle><circle cx="55" cy="83.00" r="3" class="live-point"><title>T2 · 0,00 triệu</title></circle><circle cx="90" cy="32.85" r="3" class="live-point"><title>T3 · 5,35 triệu</title></circle><circle cx="125" cy="70.04" r="3" class="live-point"><title>T4 · 1,38 triệu</title></circle><circle cx="160" cy="74.70" r="3" class="live-point"><title>T5 · 0,89 triệu</title></circle><circle cx="195" cy="71.53" r="3" class="live-point"><title>T6 · 1,22 triệu</title></circle><circle cx="230" cy="83.00" r="3" class="live-point"><title>T7 · 0,00 triệu</title></circle><circle cx="265" cy="83.00" r="3" class="live-point"><title>T8 · 0,00 triệu</title></circle><circle cx="300" cy="20.00" r="4.3" class="live-point-key"><title>T9 · 6,73 triệu</title></circle><circle cx="335" cy="62.07" r="3" class="live-point"><title>T10 · 2,23 triệu</title></circle><circle cx="370" cy="43.80" r="4.3" class="live-point-key"><title>T11 · 4,18 triệu</title></circle><g aria-hidden="true"><text x="20" y="103" text-anchor="middle">T1</text><text x="55" y="103" text-anchor="middle">T2</text><text x="90" y="103" text-anchor="middle">T3</text><text x="125" y="103" text-anchor="middle">T4</text><text x="160" y="103" text-anchor="middle">T5</text><text x="195" y="103" text-anchor="middle">T6</text><text x="230" y="103" text-anchor="middle">T7</text><text x="265" y="103" text-anchor="middle">T8</text><text x="300" y="103" text-anchor="middle">T9</text><text x="335" y="103" text-anchor="middle">T10</text><text x="370" y="103" text-anchor="middle">T11</text></g></svg>
+<div class="channel-spark-caption"><span>Đỉnh T9 <strong>6,73 triệu</strong></span><span>T11 <strong>4,18 triệu</strong></span></div>
+</div></figure>
 <p>Live Affiliate có tăng trưởng trong T11 nhưng xuất phát từ nền doanh
 thu rất nhỏ.</p>
 <p>Đặc thù của nước hoa là khách hàng không thể trực tiếp trải nghiệm
@@ -873,137 +898,33 @@ khi xác định được GMV/giờ, tỷ lệ hủy, chi phí booking và biên
 góp.</p>
 <h3 id="6-thẻ-sản-phẩm--điểm-nghẽn-chuyển-đổi-toàn-hệ-sinh-thái"><strong>6.
 Thẻ sản phẩm – Điểm nghẽn chuyển đổi toàn hệ sinh thái</strong></h3>
-<p>GMV T1–T11</p>
-<p id="377-tỷ" class="value"><strong>3,77 tỷ</strong></p>
-<p>T11 so với đỉnh T9</p>
-<p id="-491" class="value"><strong><span class="metric-not-working">-49,1%</span></strong></p>
-<figure class="report-visual redesigned-chart trend-card"><figcaption><strong>GMV thẻ sản phẩm T1–T11</strong><small>Triệu đồng</small></figcaption><div class="series-key"><span style="--key:#2374cf">Thẻ sản phẩm</span></div><svg class="trend-line" viewBox="0 0 405 254" role="img" aria-label="GMV thẻ sản phẩm T1–T11 (triệu đồng)"><g aria-hidden="true"><line x1="46" x2="390" y1="220.0" y2="220.0"/><text x="38" y="224.0" font-size="12" fill="currentColor" text-anchor="end">0</text><line x1="46" x2="390" y1="169.5" y2="169.5"/><text x="38" y="173.5" font-size="12" fill="currentColor" text-anchor="end">125</text><line x1="46" x2="390" y1="119.0" y2="119.0"/><text x="38" y="123.0" font-size="12" fill="currentColor" text-anchor="end">250</text><line x1="46" x2="390" y1="68.5" y2="68.5"/><text x="38" y="72.5" font-size="12" fill="currentColor" text-anchor="end">375</text><line x1="46" x2="390" y1="18.0" y2="18.0"/><text x="38" y="22.0" font-size="12" fill="currentColor" text-anchor="end">500</text><text x="46.0" y="240" font-size="12" fill="currentColor" text-anchor="middle">T1</text><text x="80.4" y="240" font-size="12" fill="currentColor" text-anchor="middle">T2</text><text x="114.8" y="240" font-size="12" fill="currentColor" text-anchor="middle">T3</text><text x="149.2" y="240" font-size="12" fill="currentColor" text-anchor="middle">T4</text><text x="183.6" y="240" font-size="12" fill="currentColor" text-anchor="middle">T5</text><text x="218.0" y="240" font-size="12" fill="currentColor" text-anchor="middle">T6</text><text x="252.4" y="240" font-size="12" fill="currentColor" text-anchor="middle">T7</text><text x="286.8" y="240" font-size="12" fill="currentColor" text-anchor="middle">T8</text><text x="321.2" y="240" font-size="12" fill="currentColor" text-anchor="middle">T9</text><text x="355.6" y="240" font-size="12" fill="currentColor" text-anchor="middle">T10</text><text x="390.0" y="240" font-size="12" fill="currentColor" text-anchor="middle">T11</text></g><polyline points="46.00,52.50 80.40,117.14 114.80,91.25 149.20,122.11 183.60,113.63 218.00,80.30 252.40,50.00 286.80,47.21 321.20,20.83 355.60,83.49 390.00,118.56" fill="none" stroke="#2374cf" stroke-width="2.4" stroke-linejoin="round"/><circle cx="46.00" cy="52.50" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T1 · Thẻ sản phẩm: 414,6 triệu đồng</title></circle><circle cx="80.40" cy="117.14" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T2 · Thẻ sản phẩm: 254,6 triệu đồng</title></circle><circle cx="114.80" cy="91.25" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T3 · Thẻ sản phẩm: 318,7 triệu đồng</title></circle><circle cx="149.20" cy="122.11" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T4 · Thẻ sản phẩm: 242,3 triệu đồng</title></circle><circle cx="183.60" cy="113.63" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T5 · Thẻ sản phẩm: 263,3 triệu đồng</title></circle><circle cx="218.00" cy="80.30" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T6 · Thẻ sản phẩm: 345,8 triệu đồng</title></circle><circle cx="252.40" cy="50.00" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T7 · Thẻ sản phẩm: 420,8 triệu đồng</title></circle><circle cx="286.80" cy="47.21" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T8 · Thẻ sản phẩm: 427,7 triệu đồng</title></circle><circle cx="321.20" cy="20.83" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T9 · Thẻ sản phẩm: 493 triệu đồng</title></circle><circle cx="355.60" cy="83.49" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T10 · Thẻ sản phẩm: 337,9 triệu đồng</title></circle><circle cx="390.00" cy="118.56" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T11 · Thẻ sản phẩm: 251,1 triệu đồng</title></circle></svg><details class="svg-data"><summary>Xem số liệu biểu đồ</summary><div class="svg-data-caption"><span>Triệu đồng</span><span class="legend"><span class="series-0">Thẻ sản phẩm</span></span></div><ul><li><span>T1</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:84.08667%"></span><span class="graph-value">414,6</span></span></span></li><li><span>T2</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:51.64867%"></span><span class="graph-value">254,6</span></span></span></li><li><span>T3</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:64.64191%"></span><span class="graph-value">318,7</span></span></span></li><li><span>T4</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:49.15549%"></span><span class="graph-value">242,3</span></span></span></li><li><span>T5</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:53.40968%"></span><span class="graph-value">263,3</span></span></span></li><li><span>T6</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:70.13929%"></span><span class="graph-value">345,8</span></span></span></li><li><span>T7</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:85.35300%"></span><span class="graph-value">420,8</span></span></span></li><li><span>T8</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:86.74956%"></span><span class="graph-value">427,7</span></span></span></li><li><span>T9</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:100.00000%"></span><span class="graph-value">493</span></span></span></li><li><span>T10</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:68.52865%"></span><span class="graph-value">337,9</span></span></span></li><li><span>T11</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:50.94162%"></span><span class="graph-value">251,1</span></span></span></li></ul></details></figure><h4 id="layer-1--channel-health"><strong>Layer 1 – Channel
-Health</strong></h4>
-<p>Thẻ sản phẩm đã suy giảm từ T10, sớm hơn điểm gãy của toàn gian hàng
-một tháng.</p>
-<p>Đây là dấu hiệu cảnh báo rằng hiệu suất của hệ thống bán hàng có thể
-đã suy yếu trước khi GMV tổng thể giảm.</p>
-<h4 id="layer-2--product-funnel"><strong>Layer 2 – Product
-Funnel</strong></h4>
-<p>Dữ liệu Customer Journey toàn gian hàng cho thấy:</p>
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>Chỉ số</th>
-<th>T10</th>
-<th>T11</th>
-<th>Biến động</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Hiển thị</td>
-<td>4,58 triệu</td>
-<td>4,18 triệu</td>
-<td><span class="metric-not-working">-8,7%</span></td>
-</tr>
-<tr class="even">
-<td>Lượt nhấp</td>
-<td>236.776</td>
-<td>208.077</td>
-<td><span class="metric-not-working">-12,1%</span></td>
-</tr>
-<tr class="odd">
-<td>Thêm giỏ</td>
-<td>15.702</td>
-<td>12.516</td>
-<td><span class="metric-not-working">-20,3%</span></td>
-</tr>
-<tr class="even">
-<td>CTO</td>
-<td>1,44%</td>
-<td><span class="metric-not-working">1,31%</span></td>
-<td>-0,13 đpt</td>
-</tr>
-<tr class="odd">
-<td>GMV</td>
-<td>1,41 tỷ</td>
-<td>1,12 tỷ</td>
-<td><span class="metric-not-working">-20,4%</span></td>
-</tr>
-</tbody>
-</table>
-</div><p>Lưu ý đây là phễu theo link sản phẩm toàn gian hàng, không phải phễu
-riêng của nguồn GMV thẻ sản phẩm.</p>
-<h4 id="layer-3--product-conversion-diagnosis"><strong>Layer 3 – Product
-Conversion Diagnosis</strong></h4>
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>Sản phẩm</th>
-<th>Tín hiệu</th>
-<th>Điểm nghẽn</th>
-<th>Hành động</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>MSE 15ml</td>
-<td>CTR tăng, CTO giảm</td>
-<td>Sau click</td>
-<td>Tối ưu offer, PDP, checkout</td>
-</tr>
-<tr class="even">
-<td>MSE 50ml</td>
-<td>CTO tăng, CTR giảm</td>
-<td>Trước click</td>
-<td>Tăng sức hấp dẫn creative</td>
-</tr>
-<tr class="odd">
-<td>Pack 5 chai</td>
-<td>CTO tăng, CTR giảm mạnh</td>
-<td>Phân phối và click</td>
-<td>Phục hồi traffic</td>
-</tr>
-<tr class="even">
-<td>Blush &amp; Bloom</td>
-<td>CTO tăng, hiển thị giảm <span class="metric-not-working">45,8%</span></td>
-<td>Phân phối</td>
-<td>Tăng exposure có kiểm soát</td>
-</tr>
-<tr class="odd">
-<td>Heritage</td>
-<td>Traffic tăng, CTO giảm</td>
-<td>Chuyển đổi</td>
-<td>Làm rõ giá trị cao cấp</td>
-</tr>
-</tbody>
-</table>
-</div><p><strong>Insight:</strong> Không thể sử dụng cùng một chiến lược tối
-ưu cho mọi sản phẩm. MSE 15ml cần phục hồi chuyển đổi, trong khi Pack và
-MSE 50ml có tín hiệu phù hợp hơn để thử nghiệm mở rộng traffic.</p>
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>Hạng mục</th>
-<th>Đánh giá</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Winning zone</strong></td>
-<td>MSE 50ml, Pack 5 chai và Blush &amp; Bloom có CTO T11 cải thiện</td>
-</tr>
-<tr class="even">
-<td class="metric-working"><strong>Working</strong></td>
-<td>Một số link sản phẩm vẫn duy trì khả năng chuyển đổi</td>
-</tr>
-<tr class="odd">
-<td class="metric-not-working"><strong>Not working</strong></td>
-<td>Mất traffic và chuyển đổi ở hero product</td>
-</tr>
-<tr class="even">
-<td><strong>Next action</strong></td>
-<td>Xây dựng Product Funnel Dashboard theo từng link</td>
-</tr>
-</tbody>
-</table>
-</div><h3 id="7-ads--từ-khuếch-đại-doanh-thu-sang-tối-ưu-hiệu-quả-đầu-tư"><strong>7.
+<figure class="channel-panel product-channel-panel"><figcaption>GMV kênh suy giảm hai tháng liên tiếp</figcaption><dl class="channel-kpis"><div class="channel-kpi"><dt>GMV Thẻ sản phẩm T1–T11</dt><dd id="377-tỷ">3,77 tỷ</dd><dd class="channel-kpi-note">35,9% GMV sàn</dd></div><div class="channel-kpi"><dt>GMV Thẻ sản phẩm T11</dt><dd>251,1 triệu</dd><dd class="channel-kpi-note"><span class="metric-not-working">-25,7%</span> so với T10</dd></div><div class="channel-kpi"><dt>T11 so với đỉnh T9</dt><dd id="-491"><span class="metric-not-working">-49,1%</span></dd><dd class="channel-kpi-note">T9 đạt 493,0 triệu</dd></div></dl></figure>
+<figure class="report-visual redesigned-chart trend-card"><figcaption><strong>GMV thẻ sản phẩm T1–T11</strong><small>Triệu đồng</small></figcaption><div class="series-key"><span style="--key:#2374cf">Thẻ sản phẩm</span></div><svg class="trend-line" viewBox="0 0 405 254" role="img" aria-label="GMV thẻ sản phẩm T1–T11 (triệu đồng)"><g aria-hidden="true"><line x1="46" x2="390" y1="220.0" y2="220.0"/><text x="38" y="224.0" font-size="12" fill="currentColor" text-anchor="end">0</text><line x1="46" x2="390" y1="169.5" y2="169.5"/><text x="38" y="173.5" font-size="12" fill="currentColor" text-anchor="end">125</text><line x1="46" x2="390" y1="119.0" y2="119.0"/><text x="38" y="123.0" font-size="12" fill="currentColor" text-anchor="end">250</text><line x1="46" x2="390" y1="68.5" y2="68.5"/><text x="38" y="72.5" font-size="12" fill="currentColor" text-anchor="end">375</text><line x1="46" x2="390" y1="18.0" y2="18.0"/><text x="38" y="22.0" font-size="12" fill="currentColor" text-anchor="end">500</text><text x="46.0" y="240" font-size="12" fill="currentColor" text-anchor="middle">T1</text><text x="80.4" y="240" font-size="12" fill="currentColor" text-anchor="middle">T2</text><text x="114.8" y="240" font-size="12" fill="currentColor" text-anchor="middle">T3</text><text x="149.2" y="240" font-size="12" fill="currentColor" text-anchor="middle">T4</text><text x="183.6" y="240" font-size="12" fill="currentColor" text-anchor="middle">T5</text><text x="218.0" y="240" font-size="12" fill="currentColor" text-anchor="middle">T6</text><text x="252.4" y="240" font-size="12" fill="currentColor" text-anchor="middle">T7</text><text x="286.8" y="240" font-size="12" fill="currentColor" text-anchor="middle">T8</text><text x="321.2" y="240" font-size="12" fill="currentColor" text-anchor="middle">T9</text><text x="355.6" y="240" font-size="12" fill="currentColor" text-anchor="middle">T10</text><text x="390.0" y="240" font-size="12" fill="currentColor" text-anchor="middle">T11</text></g><polyline points="46.00,52.50 80.40,117.14 114.80,91.25 149.20,122.11 183.60,113.63 218.00,80.30 252.40,50.00 286.80,47.21 321.20,20.83 355.60,83.49 390.00,118.56" fill="none" stroke="#2374cf" stroke-width="2.4" stroke-linejoin="round"/><circle cx="46.00" cy="52.50" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T1 · Thẻ sản phẩm: 414,6 triệu đồng</title></circle><circle cx="80.40" cy="117.14" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T2 · Thẻ sản phẩm: 254,6 triệu đồng</title></circle><circle cx="114.80" cy="91.25" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T3 · Thẻ sản phẩm: 318,7 triệu đồng</title></circle><circle cx="149.20" cy="122.11" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T4 · Thẻ sản phẩm: 242,3 triệu đồng</title></circle><circle cx="183.60" cy="113.63" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T5 · Thẻ sản phẩm: 263,3 triệu đồng</title></circle><circle cx="218.00" cy="80.30" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T6 · Thẻ sản phẩm: 345,8 triệu đồng</title></circle><circle cx="252.40" cy="50.00" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T7 · Thẻ sản phẩm: 420,8 triệu đồng</title></circle><circle cx="286.80" cy="47.21" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T8 · Thẻ sản phẩm: 427,7 triệu đồng</title></circle><circle cx="321.20" cy="20.83" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T9 · Thẻ sản phẩm: 493 triệu đồng</title></circle><circle cx="355.60" cy="83.49" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T10 · Thẻ sản phẩm: 337,9 triệu đồng</title></circle><circle cx="390.00" cy="118.56" r="3.7" fill="#2374cf" stroke="white" stroke-width="1.2"><title>T11 · Thẻ sản phẩm: 251,1 triệu đồng</title></circle></svg><details class="svg-data"><summary>Xem số liệu biểu đồ</summary><div class="svg-data-caption"><span>Triệu đồng</span><span class="legend"><span class="series-0">Thẻ sản phẩm</span></span></div><ul><li><span>T1</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:84.08667%"></span><span class="graph-value">414,6</span></span></span></li><li><span>T2</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:51.64867%"></span><span class="graph-value">254,6</span></span></span></li><li><span>T3</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:64.64191%"></span><span class="graph-value">318,7</span></span></span></li><li><span>T4</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:49.15549%"></span><span class="graph-value">242,3</span></span></span></li><li><span>T5</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:53.40968%"></span><span class="graph-value">263,3</span></span></span></li><li><span>T6</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:70.13929%"></span><span class="graph-value">345,8</span></span></span></li><li><span>T7</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:85.35300%"></span><span class="graph-value">420,8</span></span></span></li><li><span>T8</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:86.74956%"></span><span class="graph-value">427,7</span></span></span></li><li><span>T9</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:100.00000%"></span><span class="graph-value">493</span></span></span></li><li><span>T10</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:68.52865%"></span><span class="graph-value">337,9</span></span></span></li><li><span>T11</span><span class="graph-values"><span class="graph-track"><span class="graph-bar series-0" style="--size:50.94162%"></span><span class="graph-value">251,1</span></span></span></li></ul></details></figure>
+<h4 id="layer-1--channel-health"><strong>Layer 1 – Sức khỏe kênh Thẻ sản phẩm</strong></h4>
+<p>GMV kênh giảm từ <strong>493,0 triệu</strong> ở T9 xuống <strong>337,9 triệu</strong> ở T10 và <strong>251,1 triệu</strong> ở T11. Thẻ sản phẩm bắt đầu giảm từ T10, trong khi GMV sàn đạt đỉnh cùng tháng. Riêng T11, kênh mất <strong>86,7 triệu</strong>, tương đương <strong>29,2%</strong> mức giảm GMV sàn so với T10.</p>
+
+<h4 id="layer-2--product-funnel"><strong>Layer 2 – Phễu theo link sản phẩm toàn gian hàng</strong></h4>
+<p>Số liệu dưới đây thuộc tab Customer Journey, bao gồm các link sản phẩm toàn gian hàng. GMV và tỷ lệ chuyển đổi ở bảng này có phạm vi khác với GMV được ghi nhận cho nguồn Thẻ sản phẩm.</p>
+<figure class="channel-panel"><figcaption>Phễu Customer Journey · T11 so với T10</figcaption><ol class="journey-steps"><li><span>Hiển thị</span><strong>4.178.950</strong><small>T10 4.575.789 · <span class="metric-not-working">-8,7%</span></small></li><li><span>Lượt nhấp</span><strong>208.077</strong><small>T10 236.776 · <span class="metric-not-working">-12,1%</span></small></li><li><span>Thêm giỏ</span><strong>12.516</strong><small>T10 15.702 · <span class="metric-not-working">-20,3%</span></small></li><li><span>Đơn SKU</span><strong>2.721</strong><small>T10 3.421 · <span class="metric-not-working">-20,5%</span></small></li></ol></figure>
+<div class="table-scroll" tabindex="0" aria-label="Tỷ lệ chuyển đổi theo link sản phẩm"><table><thead><tr><th scope="col">Tỷ lệ</th><th scope="col">T10</th><th scope="col">T11</th><th scope="col">Biến động</th></tr></thead><tbody><tr><th scope="row">CTR · Lượt nhấp / hiển thị</th><td>5,17%</td><td>4,98%</td><td><span class="metric-not-working">-0,20 đpt</span></td></tr><tr><th scope="row">ATC · Thêm giỏ / lượt nhấp</th><td>6,63%</td><td>6,02%</td><td><span class="metric-not-working">-0,62 đpt</span></td></tr><tr><th scope="row">CTO · Đơn SKU / lượt nhấp</th><td>1,44%</td><td>1,31%</td><td><span class="metric-not-working">-0,14 đpt</span></td></tr></tbody></table></div>
+<p>GMV theo link giảm từ <strong>1,41 tỷ</strong> xuống <strong>1,12 tỷ</strong> (<span class="metric-not-working">-20,4%</span>). Số đơn hàng giảm <span class="metric-not-working">-20,5%</span>. Giá trị GMV trên mỗi đơn SKU gần như đi ngang, khoảng <strong>412 nghìn đồng</strong>.</p>
+<figure class="channel-panel impact-panel">
+  <figcaption>Vì sao GMV theo link giảm 288,2 triệu?</figcaption>
+  <dl class="channel-kpis">
+  <div class="channel-kpi"><dt>Lượt nhấp giảm</dt><dd><span class="metric-not-working">−170,9 triệu</span></dd><dd class="channel-kpi-note">Tính tại CTO và giá trị/đơn SKU của T10.</dd></div>
+  <div class="channel-kpi"><dt>CTO giảm</dt><dd><span class="metric-not-working">−117,6 triệu</span></dd><dd class="channel-kpi-note">Tính trên lượt nhấp T11, giữ giá trị/đơn SKU T10.</dd></div>
+  <div class="channel-kpi"><dt>Giá trị/đơn SKU tăng nhẹ</dt><dd><span class="metric-working">+0,35 triệu</span></dd><dd class="channel-kpi-note">Phần bù trên số đơn SKU T11.</dd></div>
+  </dl>
+</figure>
+<p class="channel-source">Phân rã lần lượt theo lượt nhấp, CTO và GMV trên mỗi đơn SKU. Kết quả phụ thuộc thứ tự phân rã và phản ánh đóng góp số học.</p>
+
+<h4 id="layer-3--product-conversion-diagnosis"><strong>Layer 3 – Điểm nghẽn ở từng link chủ lực</strong></h4>
+<div class="table-scroll" tabindex="0" aria-label="Chẩn đoán theo link sản phẩm đại diện"><table><thead><tr><th scope="col">Link đại diện</th><th scope="col">Hiển thị MoM</th><th scope="col">CTR Δ</th><th scope="col">CTO T11 (Δ)</th><th scope="col">GMV MoM</th><th scope="col">Hành động</th></tr></thead><tbody><tr><th scope="row">MSE 15 ml chủ lực</th><td><span class="metric-not-working">-8,4%</span></td><td><span class="metric-working">+0,36 đpt</span></td><td><span class="metric-not-working">1,07% (-0,23 đpt)</span></td><td><span class="metric-not-working">-29,4%</span></td><td>Kiểm tra PDP, giá chốt, voucher và tồn kho. Dùng CTO làm KPI trước khi tăng phân phối.</td></tr><tr><th scope="row">MSE 50 ml chủ lực</th><td><span class="metric-not-working">-15,8%</span></td><td><span class="metric-not-working">-0,55 đpt</span></td><td><span class="metric-working">2,30% (+0,28 đpt)</span></td><td><span class="metric-not-working">-5,6%</span></td><td>Thử ảnh bìa, tiêu đề và video để phục hồi CTR. Theo dõi CTO khi mở traffic.</td></tr><tr><th scope="row">Pack 5 chai</th><td><span class="metric-not-working">-53,4%</span></td><td><span class="metric-not-working">-1,74 đpt</span></td><td><span class="metric-working">2,21% (+0,99 đpt)</span></td><td><span class="metric-not-working">-7,0%</span></td><td>Ưu tiên khôi phục hiển thị và lượt nhấp. Đo cả đơn SKU và GMV.</td></tr><tr><th scope="row">Blush & Bloom</th><td><span class="metric-not-working">-47,9%</span></td><td><span class="metric-not-working">-0,23 đpt</span></td><td><span class="metric-working">2,30% (+0,98 đpt)</span></td><td><span class="metric-not-working">-17,7%</span></td><td>Thử phục hồi phân phối theo nhóm đối tượng nhỏ. Theo dõi chi phí trên đơn SKU.</td></tr><tr><th scope="row">Heritage 50 ml</th><td><span class="metric-working">+174,7%</span></td><td><span class="metric-not-working">-2,56 đpt</span></td><td><span class="metric-not-working">0,47% (-0,59 đpt)</span></td><td><span class="metric-working">+28,7%</span></td><td>Kiểm tra chất lượng traffic và bước chốt đơn trước khi mở rộng.</td></tr></tbody></table></div>
+<p><strong>Ưu tiên 1 · Phục hồi MSE 15 ml chủ lực.</strong> Link này chiếm <strong>45,9%</strong> GMV theo link trong T11 và đóng góp <strong>74,6%</strong> mức giảm GMV theo link so với T10. CTR tăng trong khi CTO giảm. Trước khi bổ sung traffic, nên kiểm tra trang chi tiết sản phẩm (PDP), giá sau voucher và khả năng hoàn tất đơn. Mốc đối chiếu CTO là <strong>1,30%</strong> của T10.</p>
+<p><strong>Ưu tiên 2 · Khôi phục phân phối cho các link có CTO cải thiện.</strong> MSE 50 ml, Pack 5 chai và Blush &amp; Bloom đều có CTO tốt hơn T10 nhưng GMV vẫn giảm. Thử tăng hiển thị ở quy mô nhỏ, rồi theo dõi đồng thời lượt nhấp, số đơn SKU và GMV trước khi mở rộng.</p>
+<div class="table-scroll" tabindex="0" aria-label="Tổng kết Thẻ sản phẩm"><table><thead><tr><th scope="col">Hạng mục</th><th scope="col">Đánh giá</th></tr></thead><tbody><tr><th scope="row"><span class="metric-working">Working</span></th><td>CTO cải thiện ở ba link đại diện của MSE 50 ml, Pack 5 chai và Blush &amp; Bloom.</td></tr><tr><th scope="row"><span class="metric-not-working">Not working</span></th><td>Mất cả lượt nhấp lẫn hiệu suất chốt đơn ở phạm vi toàn gian hàng. MSE 15 ml chủ lực đóng góp phần lớn mức giảm GMV theo link.</td></tr><tr><th scope="row">Next action</th><td>Theo dõi CTR, ATC, CTO, đơn SKU và GMV theo từng link. Đánh giá GMV của riêng nguồn Thẻ sản phẩm bằng số liệu phân bổ theo kênh.</td></tr></tbody></table></div>
+<p class="channel-source">Nguồn: <a href="https://docs.google.com/spreadsheets/d/1ZC-B_9oe3C1zbBMxYG7ZX5c6c3kSXZDiquuCdrOwJgo/edit?gid=325037008#gid=325037008">Report Framework TikTok, B29:N34</a> · <a href="https://docs.google.com/spreadsheets/d/1ZC-B_9oe3C1zbBMxYG7ZX5c6c3kSXZDiquuCdrOwJgo/edit?gid=13311708#gid=13311708">Customer Journey, A4:BH12</a>.</p>
+<h3 id="7-ads--từ-khuếch-đại-doanh-thu-sang-tối-ưu-hiệu-quả-đầu-tư"><strong>7.
 Ads – Từ khuếch đại doanh thu sang tối ưu hiệu quả đầu tư</strong></h3>
 <div class="kpis"><div class="kpi"><p>ROAS tổng T11</p>
 <p id="615x" class="value"><strong>6,15x</strong></p>
