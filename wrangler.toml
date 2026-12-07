@@ -1,0 +1,9 @@
+name = "miss-saigon-report-editor"
+main = "worker.mjs"
+compatibility_date = "2026-04-01"
+
+[vars]
+OPENAI_MODEL = "gpt-5-mini"
+
+[secrets]
+required = ["GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET", "SESSION_SECRET", "REPORT_CONTENTS_TOKEN", "OPENAI_API_KEY"]
