@@ -62,7 +62,7 @@ export function readSeries(source) {
 }
 
 export function mergeSeries(current, uploads) {
-  const sections = new Map(current.map(section => [section.id, section]));
+  const sections = new Map(current.map(section => [section.id, {...section, notes:[...section.notes]}]));
   for (const upload of uploads) {
     const id = upload.section;
     const section = sections.get(id) ?? {id, rows: [], notes: []};
