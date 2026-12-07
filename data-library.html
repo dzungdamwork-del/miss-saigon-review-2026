@@ -7,7 +7,7 @@
 <style>
 :root{color:#16332a;background:#f4f8f5;font:16px/1.5 system-ui,sans-serif}body{max-width:52rem;margin:2rem auto;padding:0 1rem}a{color:#075b47}h1{line-height:1.1}h2{margin-top:0}section{background:white;border:1px solid #d9e7df;border-radius:12px;padding:1.25rem;margin:1rem 0}label{display:block;font-weight:600;margin:.9rem 0 .25rem}input:not([type=checkbox]),select,textarea{width:100%;box-sizing:border-box;padding:.65em;font:inherit;border:1px solid #91afa2;border-radius:6px;color:inherit;background:white}textarea{display:block;resize:vertical}button{font:inherit;background:#0c654f;color:white;border:0;border-radius:6px;padding:.6em 1em;cursor:pointer}button:disabled{opacity:.6;cursor:default}form button{margin-top:1rem}p{margin:.5em 0}li{overflow-wrap:anywhere}.actions{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}.hint{color:#486459}#status,#change-status{min-height:1.5em}summary{cursor:pointer}label:has(input[type=checkbox]){display:flex;gap:.4rem;align-items:center}pre{white-space:pre-wrap}
 </style>
-<script type="module" src="./data-library.mjs"></script>
+<script type="module" src="./data-library.mjs?v=insight-command"></script>
 </head>
 <body>
 <a href="./">← Báo cáo Miss Saigon</a>
@@ -22,11 +22,28 @@
 <label for="source">Tệp CSV, TSV, JSON hoặc HTML</label><input id="source" type="file" accept=".csv,.tsv,.json,.txt,.html,.htm">
 <label for="archive"><input id="archive" type="checkbox"> Chỉ lưu tệp gốc</label>
 <label for="raw">Hoặc dán bảng số liệu</label><textarea id="raw" rows="4" placeholder="Kỳ,Chỉ số,Giá trị,Đơn vị,Mục tiêu&#10;2026-11,GMV,126.8,triệu đồng,150"></textarea>
-<p class="hint">Kỳ dùng YYYY-MM. Mục tiêu là cột tùy chọn. Có thể kèm bảng chuẩn hóa hoặc insight với tệp HTML.</p>
-<label for="insight">Insight bổ sung</label><textarea id="insight" rows="3" maxlength="1500"></textarea>
+<p class="hint">Kỳ dùng YYYY-MM. Mục tiêu là cột tùy chọn. Có thể kèm bảng chuẩn hóa với tệp HTML.</p>
+<label for="insight-command">Câu lệnh bổ sung insight <span class="hint">(tùy chọn)</span></label><textarea id="insight-command" rows="3" maxlength="1500" placeholder="Ví dụ: So sánh GMV theo tháng, chỉ ra tháng giảm mạnh nhất và đề xuất hành động."></textarea>
+<p class="hint">Sau khi lưu, dùng câu lệnh và bảng dữ liệu để phân tích trong ChatGPT. Bạn duyệt kết quả riêng trước khi đưa vào báo cáo.</p>
 <button>Lưu nguồn</button>
 </form>
 <p id="status" role="status"></p>
+</section>
+<section id="insight-panel" hidden aria-labelledby="insight-heading">
+<h2 id="insight-heading">Phân tích insight</h2>
+<p id="insight-source"></p>
+<label for="analysis-prompt">Câu lệnh và dữ liệu để gửi ChatGPT</label>
+<textarea id="analysis-prompt" rows="6" readonly></textarea>
+<div class="actions">
+<button id="copy-prompt" type="button">Sao chép câu lệnh và dữ liệu</button>
+<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Mở ChatGPT ↗</a>
+</div>
+<form id="approve-insight">
+<label for="insight-result">Kết quả insight đã duyệt</label>
+<textarea id="insight-result" rows="4" maxlength="4000" placeholder="Dán kết quả từ ChatGPT sau khi bạn kiểm tra." required></textarea>
+<button>Lưu insight vào bản nháp báo cáo</button>
+</form>
+<p id="insight-status" role="status"></p>
 </section>
 <section>
 <h2>Cập nhật báo cáo</h2>

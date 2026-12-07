@@ -79,6 +79,19 @@ export function mergeSeries(current, uploads) {
 }
 
 
+export function analysisPrompt(source, sectionName) {
+  const rows=JSON.parse(source.rows_json);
+  const csvValue=value=>'"'+String(value ?? '').replaceAll('"','""')+'"';
+  const table=rows.map(row=>[row.period,row.metric,row.value,row.unit,row.target].map(csvValue).join(','));
+  return [
+    'Bạn đang phân tích báo cáo Miss Saigon, mục '+sectionName+'.',
+    'Yêu cầu phân tích: '+source.command,
+    'Phân tích theo yêu cầu. Dùng số liệu để dẫn chứng, ghi rõ kỳ và đơn vị. Nếu dữ liệu thiếu để kết luận, nêu rõ cần thêm gì. Trả về phần insight có thể đưa vào báo cáo.',
+    table.length ? ['Dữ liệu đã chuẩn hóa (CSV):','Kỳ,Chỉ số,Giá trị,Đơn vị,Mục tiêu',...table].join('\n') :
+      'Chưa có bảng chuẩn hóa trong yêu cầu này. Dùng tệp đã đính kèm nếu có. Hỏi lại nếu thiếu nguồn.'
+  ].join('\n\n');
+}
+
 function init() {
   const $ = id => document.getElementById(id);
   const labels = new Map(librarySections.map(({id,label}) => [id,label]));
@@ -86,6 +99,7 @@ function init() {
   const info = $('status');
   const changes = $('change-status');
   const selected = new Set();
+  let activeInsightSource;
   const limit = 240000;
   const encoder = new TextEncoder();
   const cached = new Promise((resolve,reject) => {
@@ -146,8 +160,14 @@ function init() {
       item.append(label);
       const download = element('button','Tải nguồn');
       download.type='button';
-      download.addEventListener('click',()=>saveDownload(source.raw||source.insight,source.filename));
+      download.addEventListener('click',()=>saveDownload(source.raw||source.insight||source.command,source.filename));
       item.append(download);
+      if (source.command) {
+        const analyze=element('button','Phân tích insight');
+        analyze.type='button';
+        analyze.addEventListener('click',()=>openInsight(source));
+        item.append(' ',analyze);
+      }
       return item;
     }));
   }
@@ -161,7 +181,7 @@ function init() {
     try {
       const file = $('source').files[0];
       const pasted = $('raw').value;
-      const insight = normalize($('insight').value);
+      const command = normalize($('insight-command').value);
       const title = normalize($('title').value);
       const section = $('section').value;
       if (!title || !labels.has(section)) throw new Error('Nhập tên nguồn và chọn mục báo cáo.');
@@ -172,10 +192,12 @@ function init() {
       const raw = file ? await file.text() : pasted;
       const series = archive ? pasted : raw;
       const rows = series.trim() ? readSeries(series) : [];
-      if (!raw.trim() && !insight) throw new Error('Nhập dữ liệu hoặc insight.');
-      const filename = file?.name ?? (pasted.trim()?'du-lieu-da-dan.txt':'insight.txt');
-      const id=await run('readwrite',store=>store.add({section,title,filename,raw,insight,rows_json:JSON.stringify(rows)}));
-      if (rows.length || insight) selected.add(id);
+      if (!raw.trim() && !command) throw new Error('Nhập dữ liệu hoặc câu lệnh bổ sung insight.');
+      const filename = file?.name ?? (pasted.trim()?'du-lieu-da-dan.txt':'cau-lenh.txt');
+      const entry={section,title,filename,raw,command,insight:'',rows_json:JSON.stringify(rows)};
+      const id=await run('readwrite',store=>store.add(entry));
+      if (rows.length) selected.add(id);
+      if (command) openInsight({...entry,id});
       $('upload').reset();
       $('export').hidden=true;
       $('preview').replaceChildren();
@@ -184,6 +206,51 @@ function init() {
       await renderSources();
     } catch(error) { info.textContent=error.message; }
     finally { button.disabled=false; }
+  });
+
+  function openInsight(source) {
+    activeInsightSource=source;
+    $('insight-source').textContent=labels.get(source.section)+' · '+source.title;
+    $('analysis-prompt').value=analysisPrompt(source,labels.get(source.section));
+    $('insight-result').value=source.insight??'';
+    $('insight-status').textContent='';
+    $('insight-panel').hidden=false;
+    $('insight-heading').scrollIntoView({block:'start'});
+  }
+
+  $('copy-prompt').addEventListener('click',async ()=>{
+    const prompt=$('analysis-prompt');
+    try {
+      await navigator.clipboard.writeText(prompt.value);
+      $('insight-status').textContent='Đã sao chép. Dán vào ChatGPT để phân tích.';
+    } catch {
+      prompt.select();
+      $('insight-status').textContent='Đã chọn câu lệnh. Nhấn Ctrl+C hoặc Command+C để sao chép.';
+    }
+  });
+
+  $('approve-insight').addEventListener('submit',async event=>{
+    event.preventDefault();
+    if (!activeInsightSource) return;
+    const insight=normalize($('insight-result').value);
+    if (!insight) return;
+    const button=event.submitter;
+    button.disabled=true;
+    try {
+      const source={...activeInsightSource,insight};
+      await run('readwrite',store=>store.put(source));
+      selected.add(source.id);
+      activeInsightSource=source;
+      $('export').hidden=true;
+      $('preview').replaceChildren();
+      changes.textContent='';
+      $('insight-status').textContent='Đã lưu kết quả. Bấm Reload report để xem trước.';
+      await renderSources();
+    } catch(error) {
+      $('insight-status').textContent=error.message;
+    } finally {
+      button.disabled=false;
+    }
   });
 
   $('reload').addEventListener('click',async ()=>{
