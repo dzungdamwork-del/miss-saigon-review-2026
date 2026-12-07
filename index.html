@@ -284,6 +284,37 @@ footer { padding: 0 1rem 2rem; text-align: center; }
 .journey-steps small { display: block; color: #4d5d54; line-height: 1.3; }
 .channel-source { font-size: .84rem; color: #4d5d54; }
 @media(max-width:620px) { .channel-kpis,.journey-steps { grid-template-columns: repeat(2,minmax(0,1fr)); } .channel-kpi:last-child:nth-child(odd) { grid-column: 1/-1; } }
+
+.commercial-kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; }
+.commercial-kpis .channel-kpi { display:flex; flex-direction:column; margin:0; min-height:7.5rem; border-top:3px solid #27816c; }
+.commercial-kpis .commercial-leakage { border-top-color:#b7302b; }
+.commercial-kpis .commercial-track { margin-top:auto; padding-top:.7rem; }
+.commercial-track::after { content:""; display:block; height:.4rem; border-radius:1rem; background:#e5eeea; }
+.commercial-track span { float:left; position:relative; width:var(--fill); height:.4rem; background:#27816c; border-radius:1rem; }
+.commercial-leakage .commercial-track span { background:#b7302b; }
+.offer-ladder { background:#f7fbf9; padding:clamp(.7rem,2vw,1.25rem); }
+.offer-ladder li { --tier:#14735c; background:#fff; border-color:#dce8e2; border-left:4px solid var(--tier); padding:.55rem .75rem; box-shadow:0 2px 5px #21392c0a; }
+.offer-ladder li:first-child { --tier:#439178; }
+.offer-ladder li:nth-child(2) { --tier:#318470; }
+.offer-ladder li:nth-child(3) { --tier:#277685; }
+.offer-ladder li:last-child { --tier:#1d596b; }
+.offer-ladder span { color:var(--tier); font-weight:750; letter-spacing:.04em; }
+.offer-ladder strong { overflow-wrap:anywhere; }
+.phase-plan { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; list-style:none; margin:1rem 0 1.4rem; padding:0; }
+.phase-plan .phase-card { display:flex; flex-direction:column; min-width:0; margin:0; padding:1rem; background:#f7fbf9; border:1px solid var(--rule); border-top:4px solid var(--phase-color,#27816c); border-radius:.75rem; }
+.phase-card:nth-child(2) { --phase-color:#277685; }
+.phase-card:nth-child(3) { --phase-color:#1d596b; }
+.phase-card h4 { margin:0 0 .55rem; }
+.phase-card h4 span { display:block; margin-bottom:.2rem; color:var(--phase-color,#27816c); font-size:.75rem; }
+.phase-card p { margin:.32rem 0 .5rem; font-size:.87rem; line-height:1.45; }
+.phase-card .phase-goal { font-weight:700; }
+.phase-card .phase-kpi { margin:auto 0 0; padding-top:.65rem; border-top:1px solid var(--rule); }
+.phase-kpi strong { display:block; color:var(--phase-color,#27816c); }
+@media(max-width:700px) {
+  .phase-plan { grid-template-columns:1fr; }
+  .commercial-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .commercial-kpis .commercial-leakage { grid-column:1/-1; }
+}
 </style>
   
 </head>
@@ -1126,15 +1157,25 @@ Health</strong></h4>
 <p>Commercial không chỉ là giảm giá, voucher và campaign. Commercial
 phải đồng thời giải quyết ba vấn đề: lý do mua, giá trị đơn hàng và khả
 năng giữ đơn.</p>
-<p>AOV T1–T11</p>
-<p id="473k" class="value"><strong>473K</strong></p>
-<p>Target 489K</p>
-<p>GMV raw từ Combo/Pack</p>
-<p id="2994" class="value"><strong>29,94%</strong></p>
-<p>GMV dòng đơn hủy</p>
-<p id="249-tỷ" class="value"><strong>2,49 tỷ</strong></p>
-<p>Tỷ lệ GMV raw bị hủy</p>
-<p id="2290" class="value"><strong><span class="metric-not-working">22,90%</span></strong></p>
+<figure class="channel-panel commercial-dashboard">
+  <figcaption>Sức khỏe thương mại T1–T11</figcaption>
+  <div class="commercial-kpis">
+    <dl class="channel-kpi">
+      <dt>AOV T1–T11</dt><dd id="473k">473K</dd>
+      <dd class="channel-kpi-note">Mục tiêu 489K</dd>
+      <dd class="commercial-track" aria-hidden="true"><span style="--fill:96.73%"></span></dd>
+    </dl>
+    <dl class="channel-kpi">
+      <dt>GMV raw từ Combo/Pack</dt><dd id="2994">29,94%</dd>
+      <dd class="commercial-track" aria-hidden="true"><span style="--fill:29.94%"></span></dd>
+    </dl>
+    <dl class="channel-kpi commercial-leakage">
+      <dt>Tỷ lệ GMV raw bị hủy</dt><dd id="2290"><span class="metric-not-working">22,90%</span></dd>
+      <dd id="249-tỷ" class="channel-kpi-note">GMV dòng đơn hủy <strong>2,49 tỷ</strong></dd>
+      <dd class="commercial-track" aria-hidden="true"><span style="--fill:22.90%"></span></dd>
+    </dl>
+  </div>
+</figure>
 <h4 id="22-offer-architecture"><strong>2.2. Offer
 Architecture</strong></h4>
 <p>Một trong những tín hiệu tích cực của T11 là tỷ trọng Combo/Pack tăng
@@ -1142,7 +1183,7 @@ từ 21,13% lên <span class="metric-working">32,68%</span>.</p>
 <p>Tuy nhiên, tăng trưởng AOV không đủ bù đắp lượng đơn hàng mất đi. Do
 đó, chiến lược tăng AOV cần được thực hiện song song với bảo vệ CR.</p>
 <p>Đề xuất xây dựng Price &amp; Offer Ladder:</p>
-<ol class="offer-ladder" aria-label="Price &amp; Offer Ladder"><li><span>ENTRY</span><strong>MSE 15ml</strong><small>Giảm rào cản mua lần đầu</small></li><li><span>CORE</span><strong>Combo 15ml / Blush &amp; Bloom</strong><small>Tăng số lượng sản phẩm trong giỏ</small></li><li><span>UPSELL</span><strong>MSE 50ml</strong><small>Tăng giá trị trên khách hàng</small></li><li><span>PREMIUM</span><strong>Pack 5 chai / Heritage</strong><small>Khai thác nhu cầu quà tặng, cao cấp</small></li></ol>
+<ol class="offer-ladder" aria-label="Price &amp; Offer Ladder"><li><span>ENTRY</span><strong>MSE 15ml</strong><small>Giảm rào cản mua lần đầu</small></li><li><span>CORE</span><strong>Combo 15ml</strong><small>Tăng số lượng sản phẩm trong giỏ</small></li><li><span>UPSELL</span><strong>MSE 50ml</strong><small>Tăng giá trị trên khách hàng</small></li><li><span>PREMIUM</span><strong>Pack/Miss Vietnam/Heritage</strong><small>Khai thác nhu cầu quà tặng, cao cấp</small></li></ol>
 <h4 id="23-revenue-leakage--thất-thoát-doanh-thu"><strong>2.3. Revenue
 Leakage – Thất thoát doanh thu</strong></h4>
 <h4 id="những-lý-do-hủy-đơn-lớn-nhất"><strong>Những lý do hủy đơn lớn
@@ -1662,31 +1703,32 @@ doanh hiện tại trước khi đầu tư thêm vào traffic.</p>
 </section><section class="chapter"><h2 id="vi-next-action-plan"><strong>VI. Next Action Plan</strong></h2>
 <h3 id="1-ma-trận-ưu-tiên-chiến-lược"><strong>1. Ma trận ưu tiên chiến
 lược</strong></h3>
-<figure class="report-visual original-diagram"><img class="source-diagram" data-original-diagram="strategic-priority" width="340" height="300" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb%2813%2C%2013%2C%2013%29%22%20viewBox%3D%220%200%20340%20300%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20x%3D%2242%22%20y%3D%2210%22%20width%3D%22143%22%20height%3D%22125%22%20fill%3D%22%230d9488%22%20fill-opacity%3D%220.12%22%2F%3E%3Crect%20x%3D%22185%22%20y%3D%2210%22%20width%3D%22143%22%20height%3D%22125%22%20fill%3D%22%2360a5fa%22%20fill-opacity%3D%220.09%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%22135%22%20width%3D%22143%22%20height%3D%22125%22%20fill%3D%22%2394a3b8%22%20fill-opacity%3D%220.09%22%2F%3E%3Crect%20x%3D%22185%22%20y%3D%22135%22%20width%3D%22143%22%20height%3D%22125%22%20fill%3D%22%2394a3b8%22%20fill-opacity%3D%220.04%22%2F%3E%3Cpath%20d%3D%22M42%2010%20V260%20H328%20M185%2010%20V260%20M42%20135%20H328%22%20fill%3D%22none%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2227%22%20font-size%3D%2210%22%20font-weight%3D%22bold%22%20fill%3D%22%230d9488%22%20text-anchor%3D%22start%22%3EQUICK%20WIN%3C%2Ftext%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2246%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2264%22%20y%3D%2249%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3EGi%E1%BA%A3m%20h%E1%BB%A7y%20%C4%91%C6%A1n%3C%2Ftext%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2269%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2264%22%20y%3D%2272%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3EPh%E1%BB%A5c%20h%E1%BB%93i%20MSE%2015%3C%2Ftext%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2292%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2264%22%20y%3D%2295%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ET%E1%BB%91i%20%C6%B0u%20PDP%3C%2Ftext%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%22115%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2264%22%20y%3D%22118%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ELive%20Product%20CTR%3C%2Ftext%3E%3Ctext%20x%3D%22195%22%20y%3D%2227%22%20font-size%3D%2210%22%20font-weight%3D%22bold%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ESTRATEGIC%20BET%3C%2Ftext%3E%3Ccircle%20cx%3D%22199%22%20cy%3D%2246%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22207%22%20y%3D%2249%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ECreative%20Engine%3C%2Ftext%3E%3Ccircle%20cx%3D%22199%22%20cy%3D%2269%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22207%22%20y%3D%2272%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3EAffiliate%20Portfolio%3C%2Ftext%3E%3Ccircle%20cx%3D%22199%22%20cy%3D%2292%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22207%22%20y%3D%2295%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3EScale%20MSE%2050%2FPack%3C%2Ftext%3E%3Ccircle%20cx%3D%22199%22%20cy%3D%22115%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22207%22%20y%3D%22118%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ECRM%20%26amp%3B%20LTV%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22152%22%20font-size%3D%2210%22%20font-weight%3D%22bold%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3EOPTIMIZE%3C%2Ftext%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%22177%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2264%22%20y%3D%22180%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3EChu%E1%BA%A9n%20h%C3%B3a%20l%E1%BB%8Bch%20Live%3C%2Ftext%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%22200%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2264%22%20y%3D%22203%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ET%E1%BB%91i%20%C6%B0u%20h%C3%ACnh%20%E1%BA%A3nh%3C%2Ftext%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%22223%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2264%22%20y%3D%22226%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ER%C3%A0%20so%C3%A1t%20voucher%3C%2Ftext%3E%3Ctext%20x%3D%22195%22%20y%3D%22152%22%20font-size%3D%2210%22%20font-weight%3D%22bold%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3EEXPERIMENT%3C%2Ftext%3E%3Ccircle%20cx%3D%22199%22%20cy%3D%22177%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22207%22%20y%3D%22180%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ELive%20Affiliate%3C%2Ftext%3E%3Ccircle%20cx%3D%22199%22%20cy%3D%22200%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22207%22%20y%3D%22203%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3EPremium%20Products%3C%2Ftext%3E%3Ccircle%20cx%3D%22199%22%20cy%3D%22223%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22207%22%20y%3D%22226%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ETh%E1%BB%8B%20tr%C6%B0%E1%BB%9Dng%20m%E1%BB%9Bi%3C%2Ftext%3E%3Ctext%20x%3D%22185%22%20y%3D%22283%22%20font-size%3D%2211%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3EM%E1%BB%A9c%20%C4%91%E1%BB%99%20ph%E1%BB%A9c%20t%E1%BA%A1p%20tri%E1%BB%83n%20khai%20%E2%86%92%3C%2Ftext%3E%3Ctext%20transform%3D%22translate%2815%20135%29%20rotate%28-90%29%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3ET%C3%A1c%20%C4%91%E1%BB%99ng%20kinh%20doanh%20%E2%86%92%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Ma trận ưu tiên theo tác động và độ phức tạp: Quick Win, Strategic Bet, Optimize, Experiment." loading="lazy"><details class="svg-data"><summary>Xem chi tiết triển khai</summary><ol><li><b>Recover · Ngày 1–30</b><span>MSE 15ml, Video AFF, thẻ sản phẩm và thất thoát</span></li><li><b>Optimize · Ngày 31–60</b><span>Creative, Live, offer và chi phí Ads</span></li><li><b>Expand · Ngày 61–90</b><span>Mở rộng những mô hình đã được kiểm chứng</span></li></ol></details></figure><p>Ma trận ưu tiên định tính đề xuất, chưa phải kết quả chấm điểm tài
+<figure class="report-visual original-diagram"><img class="source-diagram" data-original-diagram="strategic-priority" width="340" height="300" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb%2813%2C%2013%2C%2013%29%22%20viewBox%3D%220%200%20340%20300%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20x%3D%2242%22%20y%3D%2210%22%20width%3D%22143%22%20height%3D%22125%22%20fill%3D%22%230d9488%22%20fill-opacity%3D%220.12%22%2F%3E%3Crect%20x%3D%22185%22%20y%3D%2210%22%20width%3D%22143%22%20height%3D%22125%22%20fill%3D%22%2360a5fa%22%20fill-opacity%3D%220.09%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%22135%22%20width%3D%22143%22%20height%3D%22125%22%20fill%3D%22%2394a3b8%22%20fill-opacity%3D%220.09%22%2F%3E%3Crect%20x%3D%22185%22%20y%3D%22135%22%20width%3D%22143%22%20height%3D%22125%22%20fill%3D%22%2394a3b8%22%20fill-opacity%3D%220.04%22%2F%3E%3Cpath%20d%3D%22M42%2010%20V260%20H328%20M185%2010%20V260%20M42%20135%20H328%22%20fill%3D%22none%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2227%22%20font-size%3D%2210%22%20font-weight%3D%22bold%22%20fill%3D%22%230d9488%22%20text-anchor%3D%22start%22%3EQUICK%20WIN%3C%2Ftext%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2246%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2264%22%20y%3D%2249%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3EGi%E1%BA%A3m%20h%E1%BB%A7y%20%C4%91%C6%A1n%3C%2Ftext%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2269%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2264%22%20y%3D%2272%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3EPh%E1%BB%A5c%20h%E1%BB%93i%20MSE%2015%3C%2Ftext%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2292%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2264%22%20y%3D%2295%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ET%E1%BB%91i%20%C6%B0u%20PDP%3C%2Ftext%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%22115%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2264%22%20y%3D%22118%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ELive%20Product%20CTR%3C%2Ftext%3E%3Ctext%20x%3D%22195%22%20y%3D%2227%22%20font-size%3D%2210%22%20font-weight%3D%22bold%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ESTRATEGIC%20BET%3C%2Ftext%3E%3Ccircle%20cx%3D%22199%22%20cy%3D%2246%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22207%22%20y%3D%2249%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ECreative%20Engine%3C%2Ftext%3E%3Ccircle%20cx%3D%22199%22%20cy%3D%2269%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22207%22%20y%3D%2272%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3EAffiliate%20Portfolio%3C%2Ftext%3E%3Ccircle%20cx%3D%22199%22%20cy%3D%2292%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22207%22%20y%3D%2295%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3EScale%20MSE%2050%2FPack%3C%2Ftext%3E%3Ccircle%20cx%3D%22199%22%20cy%3D%22115%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22207%22%20y%3D%22118%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ECRM%20%26amp%3B%20LTV%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22152%22%20font-size%3D%2210%22%20font-weight%3D%22bold%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3EOPTIMIZE%3C%2Ftext%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%22177%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2264%22%20y%3D%22180%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3EChu%E1%BA%A9n%20h%C3%B3a%20l%E1%BB%8Bch%20Live%3C%2Ftext%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%22200%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2264%22%20y%3D%22203%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ET%E1%BB%91i%20%C6%B0u%20h%C3%ACnh%20%E1%BA%A3nh%3C%2Ftext%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%22223%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2264%22%20y%3D%22226%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ER%C3%A0%20so%C3%A1t%20voucher%3C%2Ftext%3E%3Ctext%20x%3D%22195%22%20y%3D%22152%22%20font-size%3D%2210%22%20font-weight%3D%22bold%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3EEXPERIMENT%3C%2Ftext%3E%3Ccircle%20cx%3D%22199%22%20cy%3D%22177%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22207%22%20y%3D%22180%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ELive%20Affiliate%3C%2Ftext%3E%3Ccircle%20cx%3D%22199%22%20cy%3D%22200%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22207%22%20y%3D%22203%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3EPremium%20Products%3C%2Ftext%3E%3Ccircle%20cx%3D%22199%22%20cy%3D%22223%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22207%22%20y%3D%22226%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22start%22%3ETh%E1%BB%8B%20tr%C6%B0%E1%BB%9Dng%20m%E1%BB%9Bi%3C%2Ftext%3E%3Ctext%20x%3D%22185%22%20y%3D%22283%22%20font-size%3D%2211%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3EM%E1%BB%A9c%20%C4%91%E1%BB%99%20ph%E1%BB%A9c%20t%E1%BA%A1p%20tri%E1%BB%83n%20khai%20%E2%86%92%3C%2Ftext%3E%3Ctext%20transform%3D%22translate%2815%20135%29%20rotate%28-90%29%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3ET%C3%A1c%20%C4%91%E1%BB%99ng%20kinh%20doanh%20%E2%86%92%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Ma trận ưu tiên theo tác động và độ phức tạp: Quick Win, Strategic Bet, Optimize, Experiment." loading="lazy"><details class="svg-data"><summary>Xem chi tiết triển khai</summary><ol><li><b>Phase 1 – Recover</b><span>MSE 15ml, Video AFF, thẻ sản phẩm và thất thoát</span></li><li><b>Phase 2 – Optimize</b><span>Creative, Live, offer và chi phí Ads</span></li><li><b>Phase 3 – Expand</b><span>Mở rộng những mô hình đã được kiểm chứng</span></li></ol></details></figure><p>Ma trận ưu tiên định tính đề xuất, chưa phải kết quả chấm điểm tài
 chính.</p>
-<h3 id="2-kế-hoạch-hành-động-90-ngày"><strong>2. Kế hoạch hành động 90
-ngày</strong></h3>
-<p>DAY</p>
-<h3 id="30"><strong>30</strong></h3>
-<p><strong>Phase 1 – Recover</strong></p>
-<p>Phục hồi nền doanh thu và xử lý thất thoát.</p>
-<p>Audit MSE 15ml, rà soát top creative Affiliate, đồng bộ giá và
+<h3 id="2-kế-hoạch-hành-động-90-ngày"><strong>2. Kế hoạch hành động theo từng phase</strong></h3>
+<ol class="phase-plan" aria-label="Kế hoạch hành động theo từng phase">
+<li class="phase-card">
+      <h4><span>Phase 1</span> Recover</h4>
+      <p class="phase-goal">Phục hồi nền doanh thu và xử lý thất thoát.</p>
+      <p>Audit MSE 15ml, rà soát top creative Affiliate, đồng bộ giá và
 voucher, phân tích hủy theo SKU, phục hồi Product CTR của Live.</p>
-<p>KPI: CR, tỷ lệ hủy, NMV MSE 15ml.</p>
-<p>DAY</p>
-<h3 id="60"><strong>60</strong></h3>
-<p><strong>Phase 2 – Optimize</strong></p>
-<p>Chuẩn hóa các mô hình đã chứng minh hiệu quả.</p>
-<p>Xây dựng creator tier, creative testing, Live playbook, thử nghiệm
+      <p class="phase-kpi"><strong>KPI</strong> CR, tỷ lệ hủy, NMV MSE 15ml.</p>
+    </li>
+<li class="phase-card">
+      <h4><span>Phase 2</span> Optimize</h4>
+      <p class="phase-goal">Chuẩn hóa các mô hình đã chứng minh hiệu quả.</p>
+      <p>Xây dựng creator tier, creative testing, Live playbook, thử nghiệm
 offer ladder và phân bổ Ads theo hiệu quả đóng góp.</p>
-<p>KPI: GMV/video, GMV/giờ Live, Marketing Cost/NMV.</p>
-<p>DAY</p>
-<h3 id="90"><strong>90</strong></h3>
-<p><strong>Phase 3 – Expand</strong></p>
-<p>Mở rộng những mô hình vượt qua kiểm chứng.</p>
-<p>Scale MSE 50ml và Pack, phát triển CRM, thử nghiệm Live Affiliate, mở
+      <p class="phase-kpi"><strong>KPI</strong> GMV/video, GMV/giờ Live, Marketing Cost/NMV.</p>
+    </li>
+<li class="phase-card">
+      <h4><span>Phase 3</span> Expand</h4>
+      <p class="phase-goal">Mở rộng những mô hình vượt qua kiểm chứng.</p>
+      <p>Scale MSE 50ml và Pack, phát triển CRM, thử nghiệm Live Affiliate, mở
 rộng creative thắng sang các kênh phù hợp.</p>
-<p>KPI: NMV tăng thêm, contribution margin, repeat purchase.</p>
+      <p class="phase-kpi"><strong>KPI</strong> NMV tăng thêm, contribution margin, repeat purchase.</p>
+    </li>
+</ol>
 <h3 id="3-kpi-framework-đề-xuất"><strong>3. KPI Framework đề
 xuất</strong></h3>
 <div class="table-scroll" tabindex="0"><table>
