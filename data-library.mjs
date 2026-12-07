@@ -79,6 +79,17 @@ export function mergeSeries(current, uploads) {
 }
 
 
+export function sourceUrl(value) {
+  const input = value.trim();
+  if (!input) return '';
+  let url;
+  try { url = new URL(input); } catch { throw new Error('Nhập link nguồn đầy đủ, bắt đầu bằng https:// hoặc http://.'); }
+  if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
+    throw new Error('Link nguồn phải dùng HTTPS hoặc HTTP và không chứa thông tin đăng nhập.');
+  }
+  return url.href;
+}
+
 export function analysisPrompt(source, sectionName) {
   const rows=JSON.parse(source.rows_json);
   const csvValue=value=>'"'+String(value ?? '').replaceAll('"','""')+'"';
@@ -86,9 +97,10 @@ export function analysisPrompt(source, sectionName) {
   return [
     'Bạn đang phân tích báo cáo Miss Saigon, mục '+sectionName+'.',
     'Yêu cầu phân tích: '+source.command,
+    ...(source.link ? ['Link nguồn dữ liệu: '+source.link] : []),
     'Phân tích theo yêu cầu. Dùng số liệu để dẫn chứng, ghi rõ kỳ và đơn vị. Nếu dữ liệu thiếu để kết luận, nêu rõ cần thêm gì. Trả về phần insight có thể đưa vào báo cáo.',
     table.length ? ['Dữ liệu đã chuẩn hóa (CSV):','Kỳ,Chỉ số,Giá trị,Đơn vị,Mục tiêu',...table].join('\n') :
-      'Chưa có bảng chuẩn hóa trong yêu cầu này. Dùng tệp đã đính kèm nếu có. Hỏi lại nếu thiếu nguồn.'
+      'Chưa có bảng chuẩn hóa trong yêu cầu này. Dùng link nguồn hoặc tệp đính kèm nếu truy cập được. Hỏi lại nếu thiếu nguồn.'
   ].join('\n\n');
 }
 
@@ -158,10 +170,19 @@ function init() {
       }
       label.append(labels.get(source.section)+' · '+source.title);
       item.append(label);
-      const download = element('button','Tải nguồn');
-      download.type='button';
-      download.addEventListener('click',()=>saveDownload(source.raw||source.insight||source.command,source.filename));
-      item.append(download);
+      if (source.raw || (!source.link && (source.insight || source.command))) {
+        const download = element('button','Tải nguồn');
+        download.type='button';
+        download.addEventListener('click',()=>saveDownload(source.raw||source.insight||source.command,source.filename));
+        item.append(download);
+      }
+      if (source.link) {
+        const open = element('a','Mở link nguồn ↗');
+        open.href=sourceUrl(source.link);
+        open.target='_blank';
+        open.rel='noopener noreferrer';
+        item.append(item.lastChild===label?'':' ',open);
+      }
       if (source.command) {
         const analyze=element('button','Phân tích insight');
         analyze.type='button';
@@ -181,6 +202,7 @@ function init() {
     try {
       const file = $('source').files[0];
       const pasted = $('raw').value;
+      const link = sourceUrl($('source-link').value);
       const command = normalize($('insight-command').value);
       const title = normalize($('title').value);
       const section = $('section').value;
@@ -192,9 +214,9 @@ function init() {
       const raw = file ? await file.text() : pasted;
       const series = archive ? pasted : raw;
       const rows = series.trim() ? readSeries(series) : [];
-      if (!raw.trim() && !command) throw new Error('Nhập dữ liệu hoặc câu lệnh bổ sung insight.');
+      if (!raw.trim() && !link && !command) throw new Error('Tải tệp, dán dữ liệu, thêm link nguồn hoặc nhập câu lệnh bổ sung insight.');
       const filename = file?.name ?? (pasted.trim()?'du-lieu-da-dan.txt':'cau-lenh.txt');
-      const entry={section,title,filename,raw,command,insight:'',rows_json:JSON.stringify(rows)};
+      const entry={section,title,filename,raw,link,command,insight:'',rows_json:JSON.stringify(rows)};
       const id=await run('readwrite',store=>store.add(entry));
       if (rows.length) selected.add(id);
       if (command) openInsight({...entry,id});
@@ -202,7 +224,7 @@ function init() {
       $('export').hidden=true;
       $('preview').replaceChildren();
       changes.textContent='';
-      info.textContent='Đã lưu nguồn · '+rows.length+' dòng dữ liệu.';
+      info.textContent=rows.length ? 'Đã lưu nguồn · '+rows.length+' dòng dữ liệu.' : 'Đã lưu nguồn.';
       await renderSources();
     } catch(error) { info.textContent=error.message; }
     finally { button.disabled=false; }
