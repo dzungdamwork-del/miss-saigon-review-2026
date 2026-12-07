@@ -1,5 +1,4 @@
 (() => {
-  const editor = 'https://miss-saigon-report-editor.dzungdam-work.workers.dev';
   const format = new Intl.NumberFormat('vi-VN', {maximumFractionDigits: 8});
   const percent = new Intl.NumberFormat('vi-VN', {style: 'percent', maximumFractionDigits: 1});
   const date = new Intl.DateTimeFormat('vi-VN', {dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh'});
@@ -91,9 +90,9 @@
   }
 
   const link = node('a','Thư viện data raw');
-  link.href = editor+'/library';
+  link.href = './data-library.html';
   nav.append(link);
-  fetch(editor+'/published-data.json',{cache:'no-store',credentials:'omit'})
+  fetch('./published-data.json',{cache:'no-store',credentials:'omit'})
     .then(response => {
       if (!response.ok) throw new Error('Report data unavailable');
       return response.json();
